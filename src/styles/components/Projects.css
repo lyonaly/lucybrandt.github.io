@@ -20,78 +20,70 @@
 
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
+    grid-template-columns: 1fr;
 }
 
 .project-card {
-    overflow: hidden;
-    border: 1px solid rgba(200, 216, 240, 0.18);
-    border-radius: 1.5rem;
-    background: #292e47;
-    box-shadow: 0 1rem 2rem rgba(10, 12, 25, 0.18);
-}
-
-.project-card--text-only {
-    background:
-        radial-gradient(circle at 100% 0, rgba(175, 197, 224, 0.13), transparent 42%),
-        #292e47;
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(200, 216, 240, 0.2);
 }
 
 .project-image,
 .project-image-placeholder {
     display: block;
     width: 100%;
-    height: 100%;
 }
 
 .project-media {
-    height: clamp(180px, 24vw, 280px);
+    flex: 0 0 38%;
+    height: clamp(200px, 25vw, 320px);
+    box-sizing: border-box;
     overflow: hidden;
+    border: 1px solid rgba(200, 216, 240, 0.22);
+    border-radius: 0.8rem;
     background: #3b4162;
 }
 
 .project-image {
+    display: block;
+    width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
 }
 
 .project-content {
-    padding: 1.5rem 1.7rem 1.8rem;
+    flex: 1;
+    padding: 0;
 }
 
 .project-card--text-only .project-content {
-    min-height: 230px;
-    box-sizing: border-box;
-    padding-top: 2rem;
+    padding: 1rem 0;
 }
 
 .project-content h2 {
     margin: 0;
     color: #dde7fe;
     font-family: var(--font-heading);
-    font-size: 1.45rem;
-    line-height: 1.2;
+    font-size: 1.7rem;
+    line-height: 1.25;
 }
 
 .project-status {
     display: inline-block;
-    margin: 0 0 0.8rem;
-    padding: 0.3rem 0.65rem;
-    border: 1px solid rgba(200, 216, 240, 0.35);
-    border-radius: 999px;
+    margin: 0 0 1rem;
     color: #c8d8f0;
-    font: 0.75rem var(--font-accent);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font: 0.9rem var(--font-accent);
 }
 
 .project-content>p:not(.project-status) {
     margin: 1rem 0 0;
     color: rgba(221, 231, 254, 0.88);
     font-size: 1rem;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 .section-button {
@@ -120,7 +112,7 @@
     margin: 3rem auto 0;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
     .projects-section {
         margin-top: 9rem;
         padding: 4rem 1.4rem;
@@ -131,7 +123,24 @@
     }
 
     .project-content {
-        padding: 1.25rem;
+        padding: 0;
+    }
+
+    .project-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.25rem;
+        padding: 1.5rem 0;
+    }
+
+    .project-media {
+        flex-basis: auto;
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
+
+    .project-card--text-only .project-content {
+        padding: 0;
     }
 
     .project-content h2 {
